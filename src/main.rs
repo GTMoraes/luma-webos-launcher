@@ -2569,6 +2569,9 @@ fn run_with(mut options: Options) -> Result<(), String> {
         options.time.unwrap_or_else(OffsetDateTime::now_utc),
     );
     while running {
+        if let Some(sound) = &ui_sound {
+            sound.idle();
+        }
         let on_ha_connect = state.page == state::Page::Settings
             && state.subpage == Some(state::Subpage::SmartConnect);
         if last_ha_connect && !on_ha_connect {
